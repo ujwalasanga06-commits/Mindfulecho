@@ -1,0 +1,10 @@
+{
+  "name": "MindfulEcho - AI Mindful Journal & Reflection Coach",
+  "description": "An intelligent mindfulness reflection platform featuring Gemini emotion tracking, audio voice journaling, Socratic coaching, goal-to-timetable generation, AI vision board image creation, and Firestore user isolation.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

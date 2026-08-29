@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "User": {
+      "fields": {
+        "uid": { "type": "string", "description": "Unique Firebase Authentication UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "preferredPersona": { "type": "string", "description": "Default Socratic/Mindful coach persona" },
+        "streakDays": { "type": "number", "description": "Current mindful journaling streak" },
+        "totalEntries": { "type": "number", "description": "Total reflections logged" },
+        "createdAt": { "type": "string", "description": "Account creation timestamp" }
+      }
+    },
+    "JournalEntry": {
+      "fields": {
+        "id": { "type": "string", "description": "Unique entry identifier" },
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "title": { "type": "string", "description": "Reflection title" },
+        "content": { "type": "string", "description": "Journal text content" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" },
+        "isVoiceNote": { "type": "boolean", "description": "Whether recorded via audio voice journaling" },
+        "personaUsed": { "type": "string", "description": "AI Coach persona active during reflection" },
+        "analysis": { "type": "map", "description": "Gemini emotion, stress, sentiment, and entity analysis" },
+        "socraticDialogue": { "type": "array", "description": "Interactive Socratic follow-up thread" },
+        "timeCapsule": { "type": "map", "description": "Time-capsule lock date and retrospective comparison" },
+        "cognitiveReframedNotes": { "type": "string", "description": "Reframed thought notes from de-stress intervention" }
+      }
+    },
+    "WeeklySummary": {
+      "fields": {
+        "id": { "type": "string", "description": "Summary ID" },
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "weekStartDate": { "type": "string", "description": "Week start ISO date" },
+        "weekEndDate": { "type": "string", "description": "Week end ISO date" },
+        "weeklyNarrative": { "type": "string", "description": "Gemini holistic weekly synthesis" },
+        "stressTriggers": { "type": "array", "description": "Identified stress triggers" },
+        "recurringThemes": { "type": "array", "description": "Recurring thought patterns" },
+        "breakthroughMoments": { "type": "array", "description": "Key breakthroughs & mindful wins" },
+        "mindfulAdvice": { "type": "string", "description": "Personalized guidance for the next week" }
+      }
+    },
+    "GoalPlan": {
+      "fields": {
+        "id": { "type": "string", "description": "Goal plan ID" },
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "goalInput": { "type": "string", "description": "User raw goal statement" },
+        "title": { "type": "string", "description": "Synthesized goal title" },
+        "category": { "type": "string", "description": "Life domain category" },
+        "targetDuration": { "type": "string", "description": "Duration timeframe" },
+        "dailyCommitmentMinutes": { "type": "number", "description": "Daily minutes committed" },
+        "visionManifesto": { "type": "string", "description": "Empowering vision statement" },
+        "timetable": { "type": "array", "description": "Structured daily routine schedule blocks" },
+        "milestones": { "type": "array", "description": "Phased milestones & deliverables" },
+        "dailyChecklist": { "type": "array", "description": "Daily habit and progress checklist" },
+        "visionImages": { "type": "array", "description": "AI-generated vision board artwork" },
+        "mindfulAnchors": { "type": "array", "description": "Mindfulness and habit anchors" }
+      }
+    }
+  },
+  "firestore": {
+    "rulesVersion": "2",
+    "isolationPattern": "subcollection",
+    "rootCollection": "users"
+  }
+}

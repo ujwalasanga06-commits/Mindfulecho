@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions for user isolation and authentication integrity
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // User profile document: strictly isolated to the user
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      
+      // User's journal entries collection: private reflections
+      match /entries/{entryId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      // User's weekly summaries collection
+      match /weekly_summaries/{summaryId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      // User's time capsules
+      match /time_capsules/{capsuleId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      // User's de-stress logs & reframing sessions
+      match /destress_sessions/{sessionId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      // User's topic & mind-map aggregations
+      match /mindmap_nodes/{nodeId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // User's AI Goal Blueprints, Timetables, and Vision Boards
+      match /goals/{goalId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+    
+    // Deny all other access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
